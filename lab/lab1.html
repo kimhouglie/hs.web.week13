@@ -46,6 +46,24 @@
     꼭 들어가야 하는 것: let count  function render|const render  addEventListener  textContent  render()
     */
     // 여기에 JavaScript를 작성하세요
+    document.body.innerHTML = `
+      <h1 id="view">0</h1>
+      <button id="minus">-1</button>
+      <button id="reset">초기화</button>
+      <button id="plus">+1</button>
+    `;
+
+    let count = 0;
+
+    function render() {
+      document.querySelector('#view').textContent = count;
+    }
+
+    document.querySelector('#plus').addEventListener('click', () => { count++; render(); });
+    document.querySelector('#minus').addEventListener('click', () => { count--; render(); });
+    document.querySelector('#reset').addEventListener('click', () => { count = 0; render(); });
+
+    render();
   </script>
 </body>
 </html>
